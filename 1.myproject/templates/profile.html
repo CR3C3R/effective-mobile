@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+<h2>Профиль</h2>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="first_name" value="{{ request.user.first_name }}" placeholder="Фамилия" required>
+    <input type="email" name="email" value="{{ request.user.email }}" placeholder="Email" required>
+    <button type="submit" name="update_profile">Сохранить</button>
+</form>
+
+<h3>Сменить пароль</h3>
+<form method="post" action="{% url 'change_password' %}">
+    {% csrf_token %}
+    <input type="password" name="old_password" placeholder="Старый пароль" required>
+    <input type="password" name="new_password" placeholder="Новый пароль" required>
+    <input type="password" name="new_password2" placeholder="Повторите новый пароль" required>
+    <button type="submit">Сменить пароль</button>
+</form>
+
+<h3>Удалить аккаунт</h3>
+<form method="post" action="{% url 'soft_delete' %}">
+    {% csrf_token %}
+    <button type="submit" style="background-color:#dc3545;">Удалить аккаунт</button>
+</form>
+
+<a href="{% url 'logout' %}">Выйти</a>
+{% endblock %}

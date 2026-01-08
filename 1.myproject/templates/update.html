@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Редактирование профиля</title>
+</head>
+<body>
+    <h2>Редактирование профиля</h2>
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="username" value="{{ user.username }}" placeholder="Имя пользователя" required>
+        <input type="text" name="first_name" value="{{ user.first_name }}" placeholder="Фамилия" required>
+        <input type="text" name="middle_name" value="{{ user.middle_name }}" placeholder="Отчество">
+        <input type="email" name="email" value="{{ user.email }}" placeholder="Email" required>
+        <button type="submit">Сохранить</button>
+    </form>
+</body>
+</html>
